@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Greeting & Color Boxes</title>
+
+    <!-- ===== CSS ===== -->
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f4f4f4;
+            padding: 30px;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        input {
+            padding: 10px;
+            width: 70%;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .boxes {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+
+        .box {
+            width: 100px;
+            height: 100px;
+            line-height: 100px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            background-color: #ddd;
+            user-select: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <h1 id="greeting">Hello</h1>
+
+    <div class="container">
+        <!-- ===== INPUT & BUTTON ===== -->
+        <input type="text" id="nameInput" placeholder="Enter your name">
+        <br>
+        <button onclick="greetUser()">Greet Me</button>
+
+        <!-- ===== COLOR BOXES ===== -->
+        <div class="boxes">
+            <div class="box" onclick="changeColor(this)">Red</div>
+            <div class="box" onclick="changeColor(this)">Blue</div>
+            <div class="box" onclick="changeColor(this)">Green</div>
+            <div class="box" onclick="changeColor(this)">Yellow</div>
+        </div>
+    </div>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+        function greetUser() {
+            let name = document.getElementById("nameInput").value;
+            if (name.trim() !== "") {
+                document.getElementById("greeting").innerText = "Hello, " + name;
+            }
+        }
+
+        function changeColor(element) {
+            let color = element.innerText.toLowerCase();
+            element.style.backgroundColor = color;
+        }
+    </script>
+
+</body>
+</html>
